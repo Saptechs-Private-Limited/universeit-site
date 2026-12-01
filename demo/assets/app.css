@@ -838,3 +838,12 @@ body {
   .page > .architecture-pyramid .architecture-art { width: 100%; }
 }
 .topic-feature-detail .architecture-pyramid { margin-top: .75rem; }
+
+.welcome-inner h1 { max-width: 12ch; font-size: clamp(2.5rem, 7vw, 5.8rem); line-height: 1.02; }
+.meeting-context { margin: 0 0 .7rem; color: var(--muted); }
+.meeting-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .8rem; }
+.meeting-facts > div { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.meeting-facts dt { color: var(--muted); font-weight: 650; }
+.meeting-facts dd { margin: .35rem 0 0; color: var(--blue); overflow-wrap: anywhere; }
+.meeting-suggestions { margin-bottom: 1rem; }
+.meeting-suggestions p { margin-bottom: .4rem; }

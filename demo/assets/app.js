@@ -214,7 +214,7 @@
     },
     fees: {
       group: "Fee follow-up",
-      question: "How do you reach families about fees?",
+      question: "How does your accounts team follow up on overdue payments?",
       summary: "Manage fee structures and instalment demands, record collections, and follow up overdue balances through configured communication channels.",
       steps: ["Create fee structures, terms and student instalment schedules", "Track pending, partial, paid and overdue balances, with configurable grace periods and late-fine rules", "Manage concessions and scholarships with approval, issue receipts, and process refunds", "Send configured reminders by email, SMS or WhatsApp, with in-app alerts available separately"]
     },
@@ -226,7 +226,7 @@
     },
     hostel: {
       group: "Hostel",
-      question: "How does your institute manage hostel operations?",
+      question: "How does your team manage hostel operations?",
       summary: "Manage hostel applications and approvals through to room and bed allocation, with occupancy tracked at bed level.",
       steps: ["Set up hostel blocks, room types, rooms and beds with live occupancy status", "Receive applications, maintain a waitlist and route decisions for approval", "Allocate a specific bed to a student or employee; record transfers and vacating", "Manage planned home visits and hostel-linked food subscriptions"]
     },
@@ -322,7 +322,7 @@
     },
     alumni: {
       group: "Alumni",
-      question: "How does your institute stay connected with alumni?",
+      question: "How do you stay connected with alumni?",
       summary: "Maintain a branch-scoped alumni directory and organise alumni events with registrations.",
       steps: ["Maintain a branch-scoped alumni directory", "Plan alumni events and record registrations", "Connect alumni with institute events, placements and donation workflows"]
     },
@@ -466,7 +466,7 @@
   }
 
   function renderWelcome() {
-    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you</h1><p class="welcome-subtitle">A guided journey through your institute’s digital experience.</p><button type="button" class="continue-button" data-action="intro">Begin the Journey <span aria-hidden="true">→</span></button><button class="leadership-shortcut" type="button" data-action="leadership">Highlights of UniverseIT</button></div></section>';
+    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you for making time for us.</h1><p class="welcome-subtitle" data-institute-welcome>Let’s look at where UniverseIT could help your team.</p><button type="button" class="continue-button" data-action="intro">Begin the demo <span aria-hidden="true">→</span></button><button class="leadership-shortcut" type="button" data-action="leadership">Highlights of UniverseIT</button></div></section>';
   }
 
   function productCatalog() {
@@ -595,7 +595,7 @@
       var active = role.id === selected.id;
       return '<button class="role-option' + (active ? ' is-selected' : '') + '" type="button" data-action="selectRole" data-value="' + role.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(role.title) + '</strong><span>' + escapeHTML(role.subtitle) + '</span></button>';
     }).join("");
-    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your world?</h1></div><p>Choose the perspective closest to yours. We’ll start with the work that matters to you.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("firstQuestion", "Next", "", true) + '</div></section>';
+    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your world?</h1></div><p>Choose the role closest to yours, and we’ll start with the work you do every day.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("firstQuestion", "Next", "", true) + '</div></section>';
   }
 
   function renderOverviewDetail(topic) {
@@ -617,18 +617,18 @@
         return '<button type="button" class="topic-feature-option' + (active ? ' is-selected' : '') + '" data-action="selectOverview" data-value="' + topic.id + '" data-search="' + escapeHTML((topic.title + " " + topic.hint).toLowerCase()) + '" aria-pressed="' + active + '"><strong>' + escapeHTML(topic.title) + '</strong></button>';
       }).join("") + '</div>';
     }).join("");
-    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="overview-selector"><label class="feature-search"><span class="sr-only">Search UniverseIT features</span><input id="feature-search" type="search" placeholder="Search features…" autocomplete="off" /></label><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '<p id="feature-empty" hidden>No matching features.</p></div></div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("leadership", "Next", "", true) + '</section>';
+    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="overview-selector"><label class="feature-search"><span class="sr-only">Search UniverseIT features</span><input id="feature-search" type="search" placeholder="Search or pick a feature" autocomplete="off" /></label><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '<p id="feature-empty" hidden>No matching features.</p></div></div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("leadership", "Next", "", true) + '</section>';
   }
 
   var discussionPrompts = {
     firstQuestion: {
       title: "First things first",
-      question: "Is there anything you’d like to explore first, apart from pricing?",
+      question: "Before we start, is there anything you’d especially like us to cover today?",
       next: "askGaps"
     },
     gapQuestion: {
       title: "Challenges",
-      question: "Have you found gaps in your institute’s digital systems?",
+      question: "Where does your team still have to do things manually or work around the systems you use today?",
       next: "featureOverview"
     }
   };
@@ -696,7 +696,7 @@
   function renderTopicMenu() {
     var topics = topicGroups.flatMap(function (group) { return group.topics; });
     var pills = topics.map(renderTopicTile).join("");
-    return '<section class="page page-topic-menu"><div class="topic-intro"><div><p class="eyebrow">Institute operations</p><h1>What would you like to explore?</h1></div><p>Search for a flow or choose any topic.</p></div><label class="topic-search"><span class="sr-only">Search flows and features</span><span class="topic-search-icon" aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Search admissions, LMS, payroll…" autocomplete="off" /></label><div class="topic-pill-list" id="topic-pill-list"><button class="topic-pill" type="button" data-walkthroughs aria-haspopup="dialog" data-search="workflow presentations real screens screenshots admissions attendance diary learning course content academic year timetable fees id cards finance institution groups campus sections teachers calendar"><strong>Workflow presentations</strong><span>Follow real screens step by step</span></button>' + pills + '</div><p class="topic-empty" id="topic-empty" hidden>No matching topics. Try another search.</p></section>';
+    return '<section class="page page-topic-menu"><div class="topic-intro"><div><p class="eyebrow">Institute operations</p><h1>Which part of your day-to-day work would you like to see in UniverseIT?</h1></div><p>Search for a flow or choose any topic.</p></div><label class="topic-search"><span class="sr-only">Search flows and features</span><span class="topic-search-icon" aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Search admissions, LMS, payroll…" autocomplete="off" /></label><div class="topic-pill-list" id="topic-pill-list"><button class="topic-pill" type="button" data-walkthroughs aria-haspopup="dialog" data-search="workflow presentations real screens screenshots admissions attendance diary learning course content academic year timetable fees id cards finance institution groups campus sections teachers calendar"><strong>Workflow presentations</strong><span>Follow real screens step by step</span></button>' + pills + '</div><p class="topic-empty" id="topic-empty" hidden>No matching topics. Try another search.</p></section>';
   }
 
   function renderStackDiagram() {
