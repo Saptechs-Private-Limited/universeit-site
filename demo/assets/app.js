@@ -632,7 +632,8 @@
   var discussionPrompts = {
     firstQuestion: {
       title: "First things first",
-      question: "Before we start, is there anything you’d especially like us to cover today?",
+      question: "Before we begin, what questions or concerns are on your mind?",
+      guidance: "We can take a moment to hear them and agree what to discuss now, what to come back to during the demo, and what needs a separate conversation.",
       next: "askGaps"
     },
     gapQuestion: {
@@ -645,8 +646,8 @@
   function renderDiscussionPrompt(id) {
     var prompt = discussionPrompts[id];
     return '<section class="page page-question"><h1>' + prompt.title +
-      '</h1><div class="question-panel discussion-prompt"><span class="question-mark" aria-hidden="true">?</span><h2>' +
-      prompt.question + '</h2></div>' +
+      '</h1><div class="question-panel discussion-prompt"><span class="question-mark" aria-hidden="true">?</span><div><h2>' +
+      prompt.question + '</h2>' + (prompt.guidance ? '<p>' + prompt.guidance + '</p>' : '') + '</div></div>' +
       button("promptNotes", "Notes", "action-secondary", true) + button(prompt.next, "Next", "", true) + '</section>';
   }
 
