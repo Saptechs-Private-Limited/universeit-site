@@ -7,9 +7,9 @@
     <meta name="description" content="A conversation-led, interactive UniverseIT demo for schools and colleges." />
     <title>UniverseIT Institute Demo</title>
     <link rel="icon" href="assets/universeit-lockup.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/app.css?v=layered-pyramid-v2" />
+    <link rel="stylesheet" href="assets/app.css?v=discussion-notes" />
     <link rel="stylesheet" href="assets/walkthroughs.css" />
-    <script defer src="assets/app.js?v=clean-leadership-title"></script>
+    <script defer src="assets/app.js?v=discussion-notes"></script>
     <script defer src="assets/walkthroughs.js"></script>
   </head>
   <body>
@@ -23,6 +23,13 @@
       </div>
       <div class="page-actions" id="page-actions" aria-label="Current page actions"></div>
     </nav>
+    <dialog id="prompt-notes" aria-labelledby="prompt-notes-title">
+      <h2 id="prompt-notes-title">Discussion notes</h2>
+      <label for="prompt-notes-text"></label>
+      <textarea id="prompt-notes-text" maxlength="3000" rows="6"></textarea>
+      <p role="status" aria-live="polite"></p>
+      <form method="dialog"><button type="submit" class="nav-button">Done</button></form>
+    </dialog>
     <dialog id="walkthroughs" aria-labelledby="walkthrough-title">
       <header class="walkthrough-header">
         <h2 id="walkthrough-title">Workflow presentations</h2>

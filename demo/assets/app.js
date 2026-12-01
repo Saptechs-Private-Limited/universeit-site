@@ -466,7 +466,7 @@
   }
 
   function renderWelcome() {
-    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you</h1><p class="welcome-subtitle">A guided journey through your institute’s digital experience.</p><button type="button" class="continue-button" data-action="intro">Begin the Journey <span aria-hidden="true">→</span></button><button class="leadership-shortcut" type="button" data-action="leadership">School leadership topics</button></div></section>';
+    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you</h1><p class="welcome-subtitle">A guided journey through your institute’s digital experience.</p><button type="button" class="continue-button" data-action="intro">Begin the Journey <span aria-hidden="true">→</span></button><button class="leadership-shortcut" type="button" data-action="leadership">Highlights of UniverseIT</button></div></section>';
   }
 
   function productCatalog() {
@@ -612,21 +612,60 @@
     var topics = topicGroups.flatMap(function (group) { return group.topics; });
     var selected = topics.find(function (topic) { return topic.id === current.overviewTopic; }) || topics[0];
     var options = topicGroups.map(function (group) {
-      return '<p class="small-label">' + escapeHTML(group.title) + '</p>' + group.topics.map(function (topic) {
+      return '<div class="overview-group"><p class="small-label">' + escapeHTML(group.title) + '</p>' + group.topics.map(function (topic) {
         var active = topic.id === selected.id;
-        return '<button type="button" class="topic-feature-option' + (active ? ' is-selected' : '') + '" data-action="selectOverview" data-value="' + topic.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(topic.title) + '</strong></button>';
-      }).join("");
+        return '<button type="button" class="topic-feature-option' + (active ? ' is-selected' : '') + '" data-action="selectOverview" data-value="' + topic.id + '" data-search="' + escapeHTML((topic.title + " " + topic.hint).toLowerCase()) + '" aria-pressed="' + active + '"><strong>' + escapeHTML(topic.title) + '</strong></button>';
+      }).join("") + '</div>';
     }).join("");
-    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '</div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("leadership", "Next", "", true) + '</section>';
+    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="overview-selector"><label class="feature-search"><span class="sr-only">Search UniverseIT features</span><input id="feature-search" type="search" placeholder="Search features…" autocomplete="off" /></label><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '<p id="feature-empty" hidden>No matching features.</p></div></div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("leadership", "Next", "", true) + '</section>';
   }
 
-  function renderFirstQuestion() {
-    var selected = instituteRoles.find(function (role) { return role.id === selectedRoleId; }) || instituteRoles[0];
-    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">First, your priorities · ' + escapeHTML(selected.title) + '</p><h1>Is there anything you’d like to explore first, apart from pricing?</h1><p class="lead">Tell me what’s on your mind and we’ll talk it through together.</p><div class="choice-list">' + button("askGaps", "Next", "", true) + '</div></div></section>';
+  var discussionPrompts = {
+    firstQuestion: {
+      title: "First things first",
+      question: "Is there anything you’d like to explore first, apart from pricing?",
+      next: "askGaps"
+    },
+    gapQuestion: {
+      title: "Challenges",
+      question: "Have you found gaps in your institute’s digital systems?",
+      next: "featureOverview"
+    }
+  };
+
+  function renderDiscussionPrompt(id) {
+    var prompt = discussionPrompts[id];
+    return '<section class="page page-question"><h1>' + prompt.title +
+      '</h1><div class="question-panel discussion-prompt"><span class="question-mark" aria-hidden="true">?</span><h2>' +
+      prompt.question + '</h2></div>' +
+      button("promptNotes", "Notes", "action-secondary", true) + button(prompt.next, "Next", "", true) + '</section>';
   }
 
-  function renderGapQuestion() {
-    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">Your experience with institute systems</p><h1>Have you found gaps in your institute’s digital systems?</h1><p class="lead">Which tasks still take extra work or need a workaround?</p><div class="choice-list">' + button("featureOverview", "Next", "", true) + '</div></div></section>';
+  function openPromptNotes() {
+    var id = current.id;
+    var prompt = discussionPrompts[id];
+    if (!prompt) return;
+    if (window.parent !== window && new URLSearchParams(window.location.search).get("presenter") === "1") {
+      window.parent.postMessage({ type: "universeit-presenter-action", action: "notes", promptId: id }, window.location.origin);
+      return;
+    }
+    var dialog = document.getElementById("prompt-notes");
+    var notes = dialog.querySelector("textarea");
+    var key = "universeit-demo-note:" + id;
+    var status = dialog.querySelector("[role=status]");
+    dialog.querySelector("h2").textContent = prompt.title + " notes";
+    dialog.querySelector("label").textContent = prompt.question;
+    notes.value = "";
+    status.textContent = "";
+    try { notes.value = sessionStorage.getItem(key) || ""; } catch (_) {}
+    notes.oninput = function () {
+      try {
+        sessionStorage.setItem(key, notes.value);
+        status.textContent = "Saved in this browser tab.";
+      } catch (_) { status.textContent = "The browser could not save this note."; }
+    };
+    dialog.showModal();
+    notes.focus();
   }
 
   function renderFlowQuestion() {
@@ -651,7 +690,7 @@
   }
 
   function renderLeadershipMenu() {
-    return '<section class="page page-topic-menu"><h1>School leadership topics</h1><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div>' + button("menu", "Browse flows", "", true) + '</section>';
+    return '<section class="page page-topic-menu"><h1>Highlights of UniverseIT</h1><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div>' + button("menu", "Browse flows", "", true) + '</section>';
   }
 
   function renderTopicMenu() {
@@ -726,8 +765,7 @@
     else if (id === "aboutSap") stage.innerHTML = renderAboutSap();
     else if (id === "roleJourney") stage.innerHTML = renderRoleJourney();
     else if (id === "featureOverview") stage.innerHTML = renderFeatureOverview();
-    else if (id === "firstQuestion") stage.innerHTML = renderFirstQuestion();
-    else if (id === "gapQuestion") stage.innerHTML = renderGapQuestion();
+    else if (discussionPrompts[id]) stage.innerHTML = renderDiscussionPrompt(id);
     else if (id === "flowQuestion") stage.innerHTML = renderFlowQuestion();
     else if (id === "quickTour") stage.innerHTML = renderQuickTour();
     else if (id === "leadership") stage.innerHTML = renderLeadershipMenu();
@@ -854,6 +892,7 @@
       overviewDetail.scrollTop = 0;
     }
     else if (action === "firstQuestion") push({ id: "firstQuestion" });
+    else if (action === "promptNotes") openPromptNotes();
     else if (action === "askGaps") push({ id: "gapQuestion" });
     else if (action === "quickTour") push({ id: "quickTour" });
     else if (action === "leadership") push({ id: "leadership" });
@@ -885,6 +924,24 @@
   }, true);
 
   stage.addEventListener("input", function (event) {
+    if (event.target.matches("#feature-search")) {
+      var terms = event.target.value.trim().toLowerCase().split(/\s+/);
+      var matchesCount = 0;
+      stage.querySelectorAll(".overview-group").forEach(function (group) {
+        var hasMatch = false;
+        group.querySelectorAll("[data-search]").forEach(function (option) {
+          var matches = terms.every(function (term) { return option.dataset.search.includes(term); });
+          option.hidden = !matches;
+          if (matches) {
+            hasMatch = true;
+            matchesCount += 1;
+          }
+        });
+        group.hidden = !hasMatch;
+      });
+      document.getElementById("feature-empty").hidden = matchesCount > 0;
+      return;
+    }
     if (!event.target.matches("#topic-search")) return;
     var query = event.target.value.trim().toLowerCase();
     var visible = 0;
@@ -897,6 +954,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
+    if (document.getElementById("prompt-notes").open) return;
     if (event.key === "Escape" && !bottomDock.hidden) goBack();
   });
 
