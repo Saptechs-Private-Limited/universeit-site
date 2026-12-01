@@ -651,7 +651,7 @@
   }
 
   function renderLeadershipMenu() {
-    return '<section class="page page-topic-menu"><div class="topic-intro"><h1>School leadership topics</h1><p>Explore how UniverseIT protects records, supports daily work and helps your school go live.</p></div><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div>' + button("menu", "Browse flows", "", true) + '</section>';
+    return '<section class="page page-topic-menu"><h1>School leadership topics</h1><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div>' + button("menu", "Browse flows", "", true) + '</section>';
   }
 
   function renderTopicMenu() {
