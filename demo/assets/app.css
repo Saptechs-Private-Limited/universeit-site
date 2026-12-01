@@ -625,6 +625,8 @@ body {
   }
   .page-saptechs .product-family-panel .product-detail { min-height: 0; }
   .page-topic-menu .topic-pill-list { max-height: 68dvh; overflow: auto; }
+  .page-universe-story :is(h1, .lead, .story-section-title) { margin-bottom: .55rem; }
+  .page-universe-story .story-team { margin-top: .5rem; padding-block: .55rem; }
   .page-saptechs .saptechs-heading { margin-bottom: .55rem; }
   .page-saptechs .product-family-panel { margin-top: .55rem; }
 }

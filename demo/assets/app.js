@@ -550,7 +550,7 @@
   }
 
   function renderUniverseStory() {
-    return '<section class="page"><p class="eyebrow">INTRODUCTION · STARTED JANUARY 2025</p><h1>UniverseIT</h1><p class="story-strapline">Built around the realities of Indian institutes.</p><p class="lead">We began with a clear goal: make a world-class institute platform affordable, so teams can work in one connected system.</p><h2 class="story-section-title">What shaped the platform</h2>' + renderUniverseStoryBrowser() + '<p class="story-team"><strong>Started by Jagadeesh</strong><span>Thanuja and Navyasree joined the development team as developers.</span></p><div class="button-row">' + button("techStackPage", "Next", "", true) + '</div></section>';
+    return '<section class="page page-universe-story"><p class="eyebrow">INTRODUCTION · STARTED JANUARY 2025</p><h1>UniverseIT</h1><p class="story-strapline">Built around the realities of Indian institutes.</p><p class="lead">We began with a clear goal: make a world-class institute platform affordable, so teams can work in one connected system.</p><h2 class="story-section-title">What shaped the platform</h2>' + renderUniverseStoryBrowser() + '<p class="story-team"><strong>Started by Jagadeesh</strong><span>Thanuja and Navyasree joined the development team as developers.</span></p><div class="button-row">' + button("techStackPage", "Next", "", true) + '</div></section>';
   }
 
   function renderTechStackPage() {
