@@ -589,8 +589,7 @@ body {
 .overview-options .small-label { flex: 0 0 auto; grid-column: 1 / -1; margin: .35rem 0 .1rem; }
 .overview-options { align-content: start; }
 .overview-options .topic-feature-option { grid-template-columns: minmax(0, 1fr); }
-#overview-detail .topic-list { margin-top: .8rem; }
-#overview-detail .topic-list li + li { margin-top: .65rem; }
+#overview-detail .topic-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: stretch; margin-top: .8rem; }
 
 @media (min-width: 761px) {
   .page { --panel-height: clamp(220px, 47dvh, 420px); }
@@ -611,14 +610,16 @@ body {
   }
   .page-founder .global-work-browser {
     grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
-    height: var(--panel-height);
+    min-height: 0;
     align-items: stretch;
   }
   .page :is(.story-options, .quick-tour-options, .choice-options, .topic-feature-options,
     .product-options, .sap-overview-options, .role-options, .company-options) {
     min-height: 0;
     min-width: 0;
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
     align-content: start;
     overscroll-behavior: contain;
   }
