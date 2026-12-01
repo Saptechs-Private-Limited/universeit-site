@@ -601,7 +601,13 @@ body {
     height: var(--panel-height);
   }
   .page-saptechs .product-family-panel .product-browser { grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); }
-  .page .global-work-browser {
+  .page-founder .intro-grid { align-items: stretch; }
+  .page-founder .global-work-panel {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    contain: size;
+  }
+  .page-founder .global-work-browser {
     grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
     height: var(--panel-height);
     align-items: stretch;
