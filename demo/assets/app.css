@@ -388,9 +388,9 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 
 /* Clickable product rail with a live detail panel. */
 .product-browser { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr); gap: 1rem; align-items: stretch; margin: 1.25rem 0 .5rem; }
-.product-options { display: grid; align-content: start; gap: .5rem; }
-.product-option { display: grid; gap: .22rem; width: 100%; padding: .82rem 1rem; border: 1px solid var(--line); border-left: 4px solid transparent; border-radius: 12px; background: white; color: var(--blue); text-align: left; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
-.product-option:hover { transform: translateX(3px); border-color: #a9bfd2; }
+.product-options { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .5rem; }
+.product-option { display: grid; min-width: 0; overflow-wrap: anywhere; gap: .22rem; width: 100%; padding: .82rem 1rem; border: 1px solid var(--line); border-left: 4px solid transparent; border-radius: 12px; background: white; color: var(--blue); text-align: left; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.product-option:hover { border-color: #a9bfd2; background: #f8fbfd; }
 .product-option.is-selected { border-color: #b9ccdc; border-left-color: var(--orange); background: #fff; box-shadow: 0 8px 22px rgba(12,68,124,.08); }
 .product-option strong { font-size: .98rem; }
 .product-option span { color: var(--muted); font-size: .8rem; }
