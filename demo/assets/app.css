@@ -774,7 +774,37 @@ body {
 }
 
 .architecture-pyramid { min-width: 0; margin: .5rem 0 0; }
+.architecture-art { position: relative; width: 100%; margin-inline: auto; container-type: inline-size; }
 .architecture-pyramid img { display: block; width: 100%; height: auto; object-fit: contain; }
-.page > .architecture-pyramid { flex: 1 1 auto; min-height: 0; }
-.page > .architecture-pyramid img { height: 100%; }
+.page > .architecture-pyramid {
+  flex: 1 1 auto;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.page > .architecture-pyramid .architecture-art { width: min(100%, calc(100cqh * 16 / 9)); }
+.architecture-institute {
+  position: absolute;
+  inset: 30.8% 4.65% auto auto;
+  width: 22.5%;
+  height: 14%;
+  display: grid;
+  place-items: center;
+  padding: 1cqw;
+  border: 1px solid #c99051;
+  border-radius: 1cqw;
+  background: linear-gradient(135deg, #233145, #121b2a);
+  color: white;
+  text-align: center;
+  font-size: 1.85cqw;
+  line-height: 1.14;
+  font-weight: 750;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .page > .architecture-pyramid { container-type: normal; display: block; }
+  .page > .architecture-pyramid .architecture-art { width: 100%; }
+}
 .topic-feature-detail .architecture-pyramid { margin-top: .75rem; }
