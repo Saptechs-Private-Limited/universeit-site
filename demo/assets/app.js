@@ -699,9 +699,8 @@
     return '<section class="page page-topic-menu"><div class="topic-intro"><div><p class="eyebrow">Institute operations</p><h1>What would you like to explore?</h1></div><p>Search for a flow or choose any topic.</p></div><label class="topic-search"><span class="sr-only">Search flows and features</span><span class="topic-search-icon" aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Search admissions, LMS, payroll…" autocomplete="off" /></label><div class="topic-pill-list" id="topic-pill-list"><button class="topic-pill" type="button" data-walkthroughs aria-haspopup="dialog" data-search="workflow presentations real screens screenshots admissions attendance diary learning course content academic year timetable fees id cards finance institution groups campus sections teachers calendar"><strong>Workflow presentations</strong><span>Follow real screens step by step</span></button>' + pills + '</div><p class="topic-empty" id="topic-empty" hidden>No matching topics. Try another search.</p></section>';
   }
 
-  function renderStackDiagram(selectedIndex) {
-    var active = function (index) { return selectedIndex === index ? ' is-active' : ''; };
-    return '<div class="stack-wrap"><div class="pyramid" role="img" aria-label="Technology stack pyramid: School at the top, UniverseIT in the middle, SAP BTP Cloud at the base"><div class="school-flag" aria-hidden="true"></div><div class="pyramid-layer pyramid-school' + active(0) + '">SCHOOL</div><div class="pyramid-layer pyramid-universe' + active(1) + '">UniverseIT</div><div class="pyramid-layer pyramid-btp' + active(2) + '">SAP BTP CLOUD</div></div><div class="stack-notes"><div class="stack-note' + active(0) + '"><strong>School or college</strong><span>Defines its needs and operating approach.</span></div><div class="stack-note' + active(1) + '"><strong>UniverseIT</strong><span>Connects institute workflows across branches and teams.</span></div><div class="stack-note' + active(2) + '"><strong>SAP BTP Cloud</strong><span>Provides the cloud platform layer.</span></div></div></div>';
+  function renderStackDiagram() {
+    return '<figure class="architecture-pyramid"><img src="assets/architecture-pyramid.png" width="2720" height="1530" alt="Architecture and value pyramid with School above UniverseIT and SAP BTP Cloud"></figure>';
   }
 
   function renderBuildDyn() {
@@ -716,7 +715,7 @@
     var labels = topicFeatureTitles[id] || [];
     var title = labels[index] || ('Feature ' + (index + 1));
     var detail = topic.steps[index] || topic.summary;
-    var extra = id === "stack" ? renderStackDiagram(index) : "";
+    var extra = id === "stack" ? renderStackDiagram() : "";
     if (id === "builddyn") extra = '<div class="feature-detail-note"><strong>Gap coverage</strong><span>For a simple two-page CRUD app outside BuildDyn, SAPTECHS provides it at no cost within the agreed scope.</span></div>';
     return '<article class="topic-feature-detail" id="topic-feature-detail" aria-live="polite"><p class="small-label">FEATURE ' + String(index + 1).padStart(2, "0") + '</p><h2>' + title + '</h2><p>' + detail + '</p>' + extra + '</article>';
   }
