@@ -598,7 +598,7 @@ body {
 }
 #stage { grid-row: 2; min-width: 0; min-height: 0; overflow: auto; }
 .bottom-dock:not([hidden]) { grid-row: 3; position: static; }
-.page, .page-narrow { padding-bottom: 1rem; }
+.page, .page-narrow { padding-bottom: 1rem; animation: none; }
 
 .overview-options .small-label { flex: 0 0 auto; grid-column: 1 / -1; margin: .35rem 0 .1rem; }
 .overview-options { align-content: start; }
