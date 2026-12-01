@@ -21,8 +21,15 @@
       id: "teacher", title: "Teacher", subtitle: "More time for teaching",
       dayToDay: "Prepare lessons, teach, mark attendance, assign work, share updates and assess learning.",
       peacefulDay: "See the plan before class, teach the session, mark attendance once, set homework and close the class. No duplicate system entry or class time lost to passing papers around.",
-      helps: [["Plan and teach", "Use lesson plans, materials, daily diary and curriculum coverage in the teaching flow."], ["Prepare exams", "Build from question banks, check prior use and coverage, choose marks and create paper versions."], ["Evaluate with choice", "Enter marks manually or use scanned answer sheets and AI-assisted scoring with teacher review."], ["Close the loop", "Record question-level outcomes and feedback, handle recheck requests, then publish papers and progress cards for families to view."]],
+      helps: [["Plan and teach", "Use lesson plans, materials, daily diary and curriculum coverage in the teaching flow."], ["Prepare exams", "Build from question banks, check prior use and coverage, choose marks and create paper versions."], ["Evaluate with choice", "Enter marks manually or use scanned answer sheets and AI-assisted scoring with teacher review."], ["Close the loop", "Record question-level outcomes and feedback, handle recheck requests, then publish papers and progress cards for families to view."], ["Parent–teacher dashboard", "Review student progress and recorded observations together when preparing for parent–teacher meetings."]],
       timeBack: "Reduce repetitive entry and paper hand-offs so class time stays focused on learning."
+    },
+    {
+      id: "parent", title: "Parent / Guardian", subtitle: "Stay informed about each child",
+      dayToDay: "Keep up with attendance, homework, school notices, results and parent–teacher meetings.",
+      peacefulDay: "Get the updates you need as they happen, and check each child’s information in one place. Routine questions can often be answered in the app, saving calls to teachers or the school office.",
+      helps: [["Updates that fit each family", "Some guardians want regular updates. Others prefer essential alerts. The school can configure what it sends, to whom, when and through which channels."], ["Parent–teacher dashboard", "Review published progress and teacher feedback, and see upcoming parent–teacher meetings in one place."], ["One app for the family", "View multiple children in the same app. Staff who are also parents can use the same app for their teaching and parent roles, with access based on each role."]],
+      timeBack: "Spend less time chasing updates and use conversations with teachers for questions that need their attention."
     },
     {
       id: "transport", title: "Transport administrator", subtitle: "Trips, people and vehicles",
