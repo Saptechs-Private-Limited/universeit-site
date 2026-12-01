@@ -567,3 +567,21 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
   .story-team { align-items: flex-start; flex-direction: column; gap: .25rem; }
 }
 
+
+.leadership-shortcut {
+  display: block;
+  margin: 0.8rem auto 0;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.leadership-shortcut:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

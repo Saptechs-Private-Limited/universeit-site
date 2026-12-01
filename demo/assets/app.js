@@ -61,7 +61,41 @@
     }
   ];
 
+  var leadershipTopics = [
+  {
+    "id": "school-security",
+    "title": "Security and data protection",
+    "hint": "Separate school records, role-based access and audit history"
+  },
+  {
+    "id": "school-continuity",
+    "title": "Continuity and recovery",
+    "hint": "Record history, unusual data loss and backups"
+  },
+  {
+    "id": "school-operations",
+    "title": "School operations",
+    "hint": "Configure fees, approvals, timetables and ID cards"
+  },
+  {
+    "id": "school-families",
+    "title": "Academics and family engagement",
+    "hint": "One app for staff, parents and guardians"
+  },
+  {
+    "id": "school-rollout",
+    "title": "Migration and implementation",
+    "hint": "Validate records and try a one-campus pilot"
+  },
+  {
+    "id": "school-support",
+    "title": "Technology and support",
+    "hint": "SAP BTP and direct access to experienced developers"
+  }
+];
+
   var topicGroups = [
+    { title: "School leadership", topics: leadershipTopics },
     {
       title: "Institute operational flows",
       topics: [
@@ -112,6 +146,66 @@
   ];
 
   var topicDetails = {
+  "school-security": {
+    "group": "School leadership",
+    "question": "How is our school data protected?",
+    "summary": "Separate school records, role-based access and audit history.",
+    "steps": [
+      "Each institution has a separate SAP HANA data container. The authenticated session determines which container UniverseIT uses. A dedicated database can be discussed as a deployment option.",
+      "Staff and families see what their roles allow. The server checks permissions. On supported screens, revealing masked contact or bank information can require a reason and is recorded.",
+      "Administrators can review tracked changes, including who made them, when, and the previous value where captured."
+    ]
+  },
+  "school-continuity": {
+    "group": "School leadership",
+    "question": "How does the school keep working when records change?",
+    "summary": "Record history, unusual data loss and backups.",
+    "steps": [
+      "Supported records can be retired while keeping their history. A published academic year can retain its course setup after the source course record is retired.",
+      "A record-count watchdog checks for unusual drops. SAP HANA Cloud supports point-in-time recovery. Retention, restore scope and the recovery process can be confirmed for the proposed deployment."
+    ]
+  },
+  "school-operations": {
+    "group": "School leadership",
+    "question": "How does UniverseIT fit the way each campus works?",
+    "summary": "Configure fees, approvals, timetables and ID cards.",
+    "steps": [
+      "Configure admissions, boards, subjects, exam rules, fee terms and follow-ups. Campus-specific requirements can be assessed during the pilot.",
+      "Choose approval levels for supported workflows. Generate a draft timetable from assigned staff, rooms, sections and scheduling rules, then review it before publication.",
+      "Generate printable ID cards from school records. Existing attendance and GPS devices can be assessed for reuse based on their interfaces and data access."
+    ]
+  },
+  "school-families": {
+    "group": "School leadership",
+    "question": "What will staff and families see?",
+    "summary": "One app for staff, parents and guardians.",
+    "steps": [
+      "Everyone uses the same app. Each authorised parent or guardian can have their own login and see the children linked to it. Staff who are also parents can use the same app for both roles.",
+      "Send mobile notifications to specific audiences. Email, WhatsApp, SMS and voice calls can be used where enabled.",
+      "Schedule exams, evaluate scripts manually or with configured AI assistance and staff review, and publish progress reports. Use marks and teacher observations in parent meetings.",
+      "Families can confirm whether they intend to return. After the deadline, staff can review available seats by section for admissions."
+    ]
+  },
+  "school-rollout": {
+    "group": "School leadership",
+    "question": "How can the school evaluate and adopt UniverseIT?",
+    "summary": "Validate records and try a one-campus pilot.",
+    "steps": [
+      "The Migration Cockpit maps and imports master data. Your team can verify counts, sample records and opening fee balances. Historical transactions are scoped separately after reviewing legacy exports.",
+      "Accounts, academics and administration can try agreed workflows with anonymised data before deciding on a wider rollout.",
+      "The implementation proposal can include 10 on-site working days for the agreed scope, with remote support through go-live. Additional requested days are agreed in advance. UniverseIT covers necessary extra days for delays it causes."
+    ]
+  },
+  "school-support": {
+    "group": "School leadership",
+    "question": "Who builds and supports UniverseIT?",
+    "summary": "SAP BTP and direct access to experienced developers.",
+    "steps": [
+      "SAP maintains its platform services. UniverseIT builds and supports the school workflows. Connected workflows reuse student records across departments.",
+      "Each consultant on our three-person team has at least 13 years of experience. Staff can raise an issue from the screen where it occurs. For a confirmed defect, the developer responsible can speak directly with the user.",
+      "Staff get role-based training, in-app help and release notes. We agree on response times, progress updates and urgent escalation with the school before implementation."
+    ]
+  },
     admissions: {
       group: "Admissions",
       question: "How does your team move an application from enquiry to admission?",
@@ -277,6 +371,36 @@
   };
 
   var topicFeatureTitles = {
+  "school-security": [
+    "Institution data separation",
+    "Permissions and sensitive information",
+    "Audit history"
+  ],
+  "school-continuity": [
+    "Preserve active records",
+    "Monitor and recover"
+  ],
+  "school-operations": [
+    "School policies",
+    "Approvals and timetables",
+    "ID cards and devices"
+  ],
+  "school-families": [
+    "One app, individual logins",
+    "Targeted communication",
+    "Exams and parent meetings",
+    "Returning students"
+  ],
+  "school-rollout": [
+    "Import and verify school records",
+    "A one-campus pilot",
+    "On-site and remote support"
+  ],
+  "school-support": [
+    "Built on SAP BTP",
+    "Direct access to experienced developers",
+    "Training and support commitments"
+  ],
     admissions: ["Application journey", "Exams and follow-up", "Seats and decisions"],
     fees: ["Fee plans", "Balances and fines", "Concessions and refunds", "Family reminders"],
     transport: ["Fleet and GPS", "Routes, trips and roster", "Trip crew and cover", "Boarding records", "Same-day rider changes", "Driver papers and servicing"],
@@ -342,7 +466,7 @@
   }
 
   function renderWelcome() {
-    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you</h1><p class="welcome-subtitle">A guided journey through your institute’s digital experience.</p><button type="button" class="continue-button" data-action="intro">Begin the Journey <span aria-hidden="true">→</span></button></div></section>';
+    return '<section class="welcome-screen"><div class="welcome-inner"><img class="welcome-lockup" src="assets/universeit-lockup-onblue.svg" alt="UniverseIT, a product by SAPTECHS" /><p class="welcome-label">SCHOOL &amp; COLLEGE DEMO</p><div class="welcome-accent" aria-hidden="true"></div><h1>Thank you</h1><p class="welcome-subtitle">A guided journey through your institute’s digital experience.</p><button type="button" class="continue-button" data-action="intro">Begin the Journey <span aria-hidden="true">→</span></button><button class="leadership-shortcut" type="button" data-action="leadership">School leadership topics</button></div></section>';
   }
 
   function productCatalog() {
@@ -515,12 +639,18 @@
     return '<section class="page"><div class="topic-intro"><div><p class="eyebrow">A quick feature tour</p><h1>Where should we begin?</h1></div><p>Choose a topic to explore. You can return to the full menu whenever you like.</p></div><div class="quick-tour-browser"><div class="quick-tour-options" role="group" aria-label="Quick tour topics">' + picks.map(function (pick) { return '<button class="quick-tour-option' + (pick[1] === selected[1] ? ' is-selected' : '') + '" type="button" data-action="selectTourTopic" data-value="' + pick[1] + '" aria-pressed="' + (pick[1] === selected[1]) + '">' + pick[1] + '</button>'; }).join("") + '</div><article class="quick-tour-detail"><h2>' + selected[1] + '</h2><p>' + selected[2] + '</p><button class="action-button" type="button" data-action="topic" data-value="' + selected[0] + '">Explore ' + selected[1] + '</button></article></div><div class="button-row">' + button("menu", "Open all topics", "action-secondary", true) + '</div></section>';
   }
 
+  function renderTopicTile(topic) {
+    var searchText = escapeHTML((topic.title + " " + topic.hint).toLowerCase());
+    return '<button class="topic-pill" type="button" data-action="topic" data-value="' + topic.id + '" data-search="' + searchText + '"><strong>' + topic.title + '</strong><span>' + topic.hint + '</span></button>';
+  }
+
+  function renderLeadershipMenu() {
+    return '<section class="page page-topic-menu"><div class="topic-intro"><h1>School leadership topics</h1><p>Explore how UniverseIT protects records, supports daily work and helps your school go live.</p></div><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div></section>';
+  }
+
   function renderTopicMenu() {
     var topics = topicGroups.flatMap(function (group) { return group.topics; });
-    var pills = topics.map(function (topic) {
-      var searchText = escapeHTML((topic.title + " " + topic.hint).toLowerCase());
-      return '<button class="topic-pill" type="button" data-action="topic" data-value="' + topic.id + '" data-search="' + searchText + '"><strong>' + topic.title + '</strong><span>' + topic.hint + '</span></button>';
-    }).join("");
+    var pills = topics.map(renderTopicTile).join("");
     return '<section class="page page-topic-menu"><div class="topic-intro"><div><p class="eyebrow">Institute operations</p><h1>What would you like to explore?</h1></div><p>Search for a flow or choose any topic.</p></div><label class="topic-search"><span class="sr-only">Search flows and features</span><span class="topic-search-icon" aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Search admissions, LMS, payroll…" autocomplete="off" /></label><div class="topic-pill-list" id="topic-pill-list"><button class="topic-pill" type="button" data-walkthroughs aria-haspopup="dialog" data-search="workflow presentations real screens screenshots admissions attendance diary learning course content academic year timetable fees id cards finance institution groups campus sections teachers calendar"><strong>Workflow presentations</strong><span>Follow real screens step by step</span></button>' + pills + '</div><p class="topic-empty" id="topic-empty" hidden>No matching topics. Try another search.</p></section>';
   }
 
@@ -598,6 +728,7 @@
     else if (id === "gapResult") stage.innerHTML = renderGapResult();
     else if (id === "flowQuestion") stage.innerHTML = renderFlowQuestion();
     else if (id === "quickTour") stage.innerHTML = renderQuickTour();
+    else if (id === "leadership") stage.innerHTML = renderLeadershipMenu();
     else if (id === "topicMenu") stage.innerHTML = renderTopicMenu();
     else if (id === "topic") stage.innerHTML = renderTopic(current.topic);
     else if (id === "support") stage.innerHTML = renderSupport();
@@ -701,6 +832,7 @@
     else if (action === "gapForm") push({ id: "gapForm" });
     else if (action === "allGood") showMenu();
     else if (action === "quickTour") push({ id: "quickTour" });
+    else if (action === "leadership") push({ id: "leadership" });
     else if (action === "menu") showMenu();
     else if (action === "selectTopicFeature") {
       var featureIndex = Number(value);
