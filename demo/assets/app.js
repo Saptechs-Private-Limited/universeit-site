@@ -700,7 +700,7 @@
   }
 
   function renderStackDiagram() {
-    return '<figure class="architecture-pyramid"><div class="architecture-art"><img src="assets/architecture-pyramid.gif" width="640" height="360" alt="Animated architecture pyramid with School above UniverseIT and SAP BTP Cloud"><span class="architecture-institute" hidden></span></div></figure>';
+    return '<figure class="architecture-pyramid"><div class="architecture-art"><img src="assets/architecture-pyramid.gif" width="640" height="360" alt="Animated architecture pyramid with School above UniverseIT and SAP BTP Cloud"><div class="architecture-heading"><strong>Enterprise solution architecture</strong><span>Core technology stack and value hierarchy</span></div><span class="architecture-level level-school">Level 03</span><span class="architecture-level level-universe">Level 02</span><span class="architecture-level level-cloud">Level 01</span><div class="architecture-institute">School</div><div class="architecture-callout callout-universe"><strong>UniverseIT</strong><span>Connected school operations</span></div><div class="architecture-callout callout-cloud"><strong>SAP BTP Cloud</strong><span>Cloud platform and services</span></div></div></figure>';
   }
 
   function renderBuildDyn() {

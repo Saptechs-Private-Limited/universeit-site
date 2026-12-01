@@ -784,25 +784,55 @@ body {
   place-items: center;
 }
 .page > .architecture-pyramid .architecture-art { width: min(100%, calc(100cqh * 16 / 9)); }
-.architecture-institute {
+.architecture-heading, .architecture-level, .architecture-institute, .architecture-callout {
   position: absolute;
-  inset: 30.8% 4.65% auto auto;
+  color: #fff;
+  background: #101b2c;
+}
+.architecture-heading {
+  inset: 7% auto auto 4%;
+  width: 57%;
+  height: 11%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 .4cqw;
+  font-size: 2.7cqw;
+  line-height: 1.16;
+  text-transform: uppercase;
+}
+.architecture-heading span { color: #cfdfed; font-size: 1.7cqw; text-transform: none; }
+.architecture-level {
+  left: 19.2%;
+  width: 8.8%;
+  padding: .13cqw .35cqw;
+  font-size: 1.65cqw;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: #8ed3ff;
+}
+.level-school { top: 39.9%; color: #ffbd76; }
+.level-universe { top: 55.7%; }
+.level-cloud { top: 72.3%; }
+.architecture-institute, .architecture-callout {
+  right: 4.65%;
   width: 22.5%;
   height: 14%;
   display: grid;
-  place-items: center;
-  padding: 1cqw;
-  border: 1px solid #c99051;
+  place-content: center;
+  padding: .7cqw;
+  border: 1px solid #647d96;
   border-radius: 1cqw;
   background: linear-gradient(135deg, #233145, #121b2a);
-  color: white;
   text-align: center;
   font-size: 1.85cqw;
   line-height: 1.14;
-  font-weight: 750;
-  overflow: auto;
   overflow-wrap: anywhere;
 }
+.architecture-institute { top: 30.8%; border-color: #c99051; font-weight: 750; overflow: auto; }
+.callout-universe { top: 50.4%; }
+.callout-cloud { top: 70.1%; }
+.architecture-callout span { color: #c4d9eb; font-size: 1.45cqw; margin-top: .4cqw; }
 @media (max-width: 760px) {
   .page > .architecture-pyramid { container-type: normal; display: block; }
   .page > .architecture-pyramid .architecture-art { width: 100%; }
