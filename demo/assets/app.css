@@ -460,7 +460,7 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .founder-languages .small-label { margin: 0 0 .25rem; color: var(--orange); }
 .founder-languages .work-list { margin: 0; color: var(--blue); font-size: .88rem; font-weight: 700; line-height: 1.45; }
 .founder-profile { display: flex; flex-direction: column; align-items: flex-start; }
-.founder-profile .founder-languages { width: fit-content; max-width: 100%; margin-top: .8rem; }
+.founder-profile :is(.founder-highlights, .founder-languages, .founder-interests) { width: 100%; }
 .founder-interests { margin-top: .8rem; padding: .7rem .85rem; border-radius: 12px; background: #fff4eb; }
 .founder-interests .small-label { margin: 0 0 .25rem; color: var(--orange); }
 .founder-interests p:last-child { margin: 0; color: var(--blue); font-size: .88rem; font-weight: 700; line-height: 1.45; }
