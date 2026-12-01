@@ -577,28 +577,60 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 /* Fit each presentation slide above the navigation, with scrolling where content needs it. */
 body {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
   overflow: hidden;
 }
 
-#stage { min-width: 0; min-height: 0; overflow: auto; }
-.bottom-dock:not([hidden]) { position: static; }
+.slide-title-bar {
+  grid-row: 1;
+  padding: .65rem clamp(.65rem, 1.7vw, 1.5rem);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.slide-title-bar h1 {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+#stage { grid-row: 2; min-width: 0; min-height: 0; overflow: auto; }
+.bottom-dock:not([hidden]) { grid-row: 3; position: static; }
 .page, .page-narrow { padding-bottom: 1rem; }
 
 .overview-options .small-label { flex: 0 0 auto; grid-column: 1 / -1; margin: .35rem 0 .1rem; }
 .overview-options { align-content: start; }
+.topic-intro, .role-journey-intro { align-items: start; }
+.topic-intro > div:empty { display: none; }
 .overview-options .topic-feature-option { grid-template-columns: minmax(0, 1fr); }
 #overview-detail .topic-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: stretch; margin-top: .8rem; }
 
 @media (min-width: 761px) {
-  .page { --panel-height: clamp(220px, 47dvh, 420px); }
+  .page { display: flex; flex-direction: column; min-height: 100%; height: 100%; }
+  .page > * { flex-shrink: 0; }
+  .page > :is(.story-browser, .quick-tour-browser, .topic-feature-browser,
+    .sap-overview-browser, .role-journey-layout, .intro-grid, .product-family-panel) {
+    flex: 1 0 150px;
+    min-height: 0;
+  }
+  .page-saptechs .product-family-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .page-saptechs .product-family-panel .product-browser { flex: 1 1 0; min-height: 0; }
+  .page-founder .intro-grid {
+    min-height: 0;
+  }
+  .page-founder .founder-profile { min-height: 0; overflow-y: auto; }
+  .page-founder .founder-profile > * { flex-shrink: 0; }
+  .page-question { justify-content: center; height: auto; }
   .page :is(.story-browser, .quick-tour-browser, .choice-browser, .topic-feature-browser,
     .product-browser, .sap-overview-browser, .role-journey-layout) {
     grid-template-columns: minmax(0, 27fr) minmax(0, 73fr);
     gap: .8rem;
     align-items: stretch;
-    height: var(--panel-height);
   }
   .page-saptechs .product-family-panel .product-browser { grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); }
   .page .topic-feature-browser:has(.overview-options) { grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); }
@@ -633,7 +665,7 @@ body {
     overscroll-behavior: contain;
   }
   .page-saptechs .product-family-panel .product-detail { min-height: 0; }
-  .page-topic-menu .topic-pill-list { max-height: 68dvh; overflow: auto; }
+  .page-topic-menu:has(#topic-search) #topic-pill-list { flex: 0 1 auto; min-height: 0; overflow: auto; }
   .page-universe-story :is(h1, .lead, .story-section-title) { margin-bottom: .55rem; }
   .page-universe-story .story-team { margin-top: .5rem; padding-block: .55rem; }
   .page-saptechs .saptechs-heading { margin-bottom: .55rem; }

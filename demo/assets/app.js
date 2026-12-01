@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  var slideTitleBar = document.getElementById("slide-title-bar");
   var stage = document.getElementById("stage");
   var bottomDock = document.getElementById("bottom-dock");
   var pageActions = document.getElementById("page-actions");
@@ -550,7 +551,7 @@
   }
 
   function renderUniverseStory() {
-    return '<section class="page page-universe-story"><p class="eyebrow">INTRODUCTION · STARTED JANUARY 2025</p><h1>UniverseIT</h1><p class="story-strapline">Built around the realities of Indian institutes.</p><p class="lead">We began with a clear goal: make a world-class institute platform affordable, so teams can work in one connected system.</p><h2 class="story-section-title">What shaped the platform</h2>' + renderUniverseStoryBrowser() + '<p class="story-team"><strong>Started by Jagadeesh</strong><span>Thanuja and Navyasree joined the development team as developers.</span></p><div class="button-row">' + button("techStackPage", "Next", "", true) + '</div></section>';
+    return '<section class="page page-universe-story"><p class="eyebrow">INTRODUCTION · STARTED JANUARY 2025</p><h1>UniverseIT</h1><p class="story-strapline">Built around the realities of Indian institutes.</p><p class="lead">We began with a clear goal: make a world-class institute platform affordable, so teams can work in one connected system.</p><h2 class="story-section-title">What shaped the platform</h2>' + renderUniverseStoryBrowser() + '<p class="story-team"><strong>Started by Jagadeesh and Thanuja</strong><span>Navyasree joined the development team as an architect.</span></p><div class="button-row">' + button("techStackPage", "Next", "", true) + '</div></section>';
   }
 
   function renderTechStackPage() {
@@ -733,6 +734,16 @@
     else if (id === "topicMenu") stage.innerHTML = renderTopicMenu();
     else if (id === "topic") stage.innerHTML = renderTopic(current.topic);
     else if (id === "support") stage.innerHTML = renderSupport();
+    var heading = id === "welcome" ? null : stage.querySelector("h1");
+    slideTitleBar.replaceChildren();
+    slideTitleBar.hidden = !heading;
+    if (heading) {
+      heading.id = "current-slide-title";
+      slideTitleBar.append(heading);
+      stage.setAttribute("aria-labelledby", heading.id);
+    } else {
+      stage.removeAttribute("aria-labelledby");
+    }
     syncPageActions();
     stage.focus({ preventScroll: true });
     stage.scrollTop = 0;
