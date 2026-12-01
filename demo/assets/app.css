@@ -25,17 +25,12 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px sol
 
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .8rem 1rem; background: white; color: var(--blue); }
 .skip-link:focus { top: 1rem; }
-.topbar { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .55rem clamp(1rem, 4vw, 3.5rem); background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
-.brand { display: block; flex: 0 1 290px; line-height: 0; }
-.brand img { display: block; width: 100%; height: auto; }
 .navigation { display: flex; align-items: center; gap: .55rem; }
 .nav-button { min-height: 42px; padding: .65rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--blue); font-weight: 650; transition: background .18s ease, transform .18s ease, border-color .18s ease; }
 .nav-button:hover { transform: translateY(-2px); border-color: var(--blue); }
 .nav-primary { background: var(--blue); color: white; border-color: var(--blue); }
 .nav-primary:hover { background: var(--blue-mid); }
 .nav-quiet { color: var(--muted); }
-
-#stage { min-height: calc(100vh - 100px); }
 .welcome-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 3rem 1.5rem; background: radial-gradient(ellipse at 82% 18%, rgba(18,85,143,.68), transparent 42%), var(--blue); color: white; overflow: hidden; position: relative; }
 .welcome-screen::after { content: ""; position: absolute; width: min(40vw, 520px); height: min(40vw, 520px); right: -14vw; bottom: -20vw; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 48px rgba(255,255,255,.035), 0 0 0 96px rgba(255,255,255,.025); }
 .welcome-inner { width: min(100%, 1000px); position: relative; z-index: 1; animation: rise-in .55s cubic-bezier(.2,.75,.25,1) both; }
@@ -216,7 +211,6 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 
 /* Presentation mode: keep the whole conversation visible on typical laptop screens. */
 @media (min-width: 761px) {
-  #stage { min-height: calc(100dvh - 128px); }
   .page { width: min(100% - 3rem, 1320px); padding: clamp(1rem, 2.4vh, 2rem) 0 1.2rem; }
   .page-narrow { width: min(100% - 3rem, 1040px); }
   .eyebrow { margin-bottom: .45rem; }
@@ -323,8 +317,6 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .page-actions .choice-button .chevron { color: #ffd0ac; }
 .page-actions .choice-button:hover { background: var(--blue-mid); }
 .bottom-dock .nav-button { min-width: 116px; }
-#stage { min-height: calc(100dvh - 174px); }
-.page { padding-bottom: 4.5rem; }
 
 @media (max-width: 760px) {
   .bottom-dock:not([hidden]) { bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; min-height: 62px; gap: .3rem; padding: .4rem .6rem; }
@@ -332,8 +324,6 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
   .page-actions { order: 1; position: static; justify-self: auto; width: auto; max-width: none; justify-content: flex-end; flex-wrap: wrap; overflow: visible; }
   .bottom-dock .nav-button { min-width: 0; padding: .5rem .72rem; font-size: .82rem; }
   .page-actions .action-button, .page-actions .nav-button, .page-actions .choice-button { min-height: 38px; padding: .4rem .62rem; font-size: .76rem; }
-  #stage { min-height: calc(100dvh - 196px); }
-  .page, .page-narrow { padding-bottom: 7rem; }
 }
 
 /* Flat, searchable flow picker. */
@@ -582,4 +572,63 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .leadership-shortcut:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+/* Fit each presentation slide above the navigation, with scrolling where content needs it. */
+body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#stage { min-width: 0; min-height: 0; overflow: auto; }
+.bottom-dock:not([hidden]) { position: static; }
+.page, .page-narrow { padding-bottom: 1rem; }
+
+:where(.overview-options) .small-label { margin: .35rem 0 .1rem; }
+.overview-options { align-content: start; }
+#overview-detail .topic-list { margin-top: .8rem; }
+#overview-detail .topic-list li + li { margin-top: .65rem; }
+
+@media (min-width: 761px) {
+  .page { --panel-height: clamp(220px, 47dvh, 420px); }
+  .page :is(.story-browser, .quick-tour-browser, .choice-browser, .topic-feature-browser,
+    .product-browser, .sap-overview-browser, .role-journey-layout) {
+    grid-template-columns: minmax(0, 27fr) minmax(0, 73fr);
+    gap: .8rem;
+    align-items: stretch;
+    height: var(--panel-height);
+  }
+  .page-saptechs .product-family-panel .product-browser { grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); }
+  .page .global-work-browser {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    height: var(--panel-height);
+    align-items: stretch;
+  }
+  .page :is(.story-options, .quick-tour-options, .choice-options, .topic-feature-options,
+    .product-options, .sap-overview-options, .role-options, .company-options) {
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    align-content: start;
+    overscroll-behavior: contain;
+  }
+  .page :is(.story-detail, .quick-tour-detail, .choice-detail, .topic-feature-detail,
+    .product-detail, .sap-overview-detail, .role-detail, .company-detail) {
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    justify-content: start;
+    padding: clamp(.85rem, 2vw, 1.5rem);
+    overscroll-behavior: contain;
+  }
+  .page-saptechs .product-family-panel .product-detail { min-height: 0; }
+  .page-topic-menu .topic-pill-list { max-height: 68dvh; overflow: auto; }
+  .page-saptechs .saptechs-heading { margin-bottom: .55rem; }
+  .page-saptechs .product-family-panel { margin-top: .55rem; }
+}
+
+@media (max-width: 760px) {
+  .overview-options, .company-options { max-height: 42dvh; overflow: auto; }
 }

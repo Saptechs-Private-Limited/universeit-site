@@ -2,7 +2,6 @@
   "use strict";
 
   var stage = document.getElementById("stage");
-  var topbar = document.getElementById("topbar");
   var bottomDock = document.getElementById("bottom-dock");
   var pageActions = document.getElementById("page-actions");
   var backButton = document.getElementById("back-button");
@@ -471,13 +470,13 @@
 
   function productCatalog() {
     return [
+      { id: "universeit", name: "UniverseIT", tagline: "Digital assistant for institutes", status: "Open for customer trials", detail: "A next-generation digital platform for schools and colleges. The SAP application readiness check is in progress." },
       { id: "proficit", name: "ProficIT", tagline: "ERP for SMEs", status: "In development", detail: "An ERP platform for small and medium-sized enterprises, currently in development." },
       { id: "proficit-h2r", name: "ProficIT - Hire to Retire", tagline: "HR platform", status: "Individual product", detail: "A standalone HR platform covering the employee journey from hire to retirement." },
       { id: "proficit-accountant", name: "ProficIT - Accountant", tagline: "Finance management", status: "Individual product", detail: "A standalone finance management product for accounting workflows." },
       { id: "p2po2c", name: "ProficIT P2P / O2C", tagline: "Procure to Pay · Order to Cash", status: "Product flows", detail: "Focused Procure-to-Pay and Order-to-Cash flows for business operations." },
       { id: "approflow", name: "ApproFlow", tagline: "Approval Flow Manager", status: "Ready for customers", detail: "A configurable approval manager for routing and tracking business approvals." },
-      { id: "builddyn", name: "BuildDyn", tagline: "Dynamic App Builder", status: "Ready for customers", detail: "A no-code and low-code app builder for creating focused apps and adapting workflows." },
-      { id: "universeit", name: "UniverseIT", tagline: "Digital assistant for institutes", status: "Open for customer trials", detail: "A next-generation digital platform for schools and colleges. The SAP application readiness check is in progress." }
+      { id: "builddyn", name: "BuildDyn", tagline: "Dynamic App Builder", status: "Ready for customers", detail: "A no-code and low-code app builder for creating focused apps and adapting workflows." }
     ];
   }
 
@@ -595,32 +594,38 @@
       var active = role.id === selected.id;
       return '<button class="role-option' + (active ? ' is-selected' : '') + '" type="button" data-action="selectRole" data-value="' + role.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(role.title) + '</strong><span>' + escapeHTML(role.subtitle) + '</span></button>';
     }).join("");
-    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your role?</h1></div><p>Choose the perspective closest to yours. We’ll start with the work that matters to you.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("firstQuestion", "Continue to your priorities", "", true) + '</div></section>';
+    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your world?</h1></div><p>Choose the perspective closest to yours. We’ll start with the work that matters to you.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("featureOverview", "Next", "", true) + '</div></section>';
+  }
+
+  function renderOverviewDetail(topic) {
+    var detail = topicDetails[topic.id];
+    var labels = topicFeatureTitles[topic.id] || [];
+    var points = detail.steps.map(function (text, index) {
+      var label = labels[index];
+      return '<li>' + (label ? '<strong>' + escapeHTML(label) + '</strong> ' : '') + escapeHTML(text) + '</li>';
+    }).join("");
+    return '<h2>' + escapeHTML(topic.title) + '</h2><p>' + escapeHTML(detail.summary) + '</p><ul class="topic-list">' + points + '</ul>';
+  }
+
+  function renderFeatureOverview() {
+    var topics = topicGroups.flatMap(function (group) { return group.topics; });
+    var selected = topics.find(function (topic) { return topic.id === current.overviewTopic; }) || topics[0];
+    var options = topicGroups.map(function (group) {
+      return '<p class="small-label">' + escapeHTML(group.title) + '</p>' + group.topics.map(function (topic) {
+        var active = topic.id === selected.id;
+        return '<button type="button" class="topic-feature-option' + (active ? ' is-selected' : '') + '" data-action="selectOverview" data-value="' + topic.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(topic.title) + '</strong></button>';
+      }).join("");
+    }).join("");
+    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '</div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("firstQuestion", "Next", "", true) + '</section>';
   }
 
   function renderFirstQuestion() {
     var selected = instituteRoles.find(function (role) { return role.id === selectedRoleId; }) || instituteRoles[0];
-    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">First, your priorities · ' + escapeHTML(selected.title) + '</p><h1>Is there anything you’d like to explore first, apart from pricing?</h1><p class="lead">Tell me what’s on your mind and we’ll talk it through together.</p><div class="choice-list">' + choice("specificPoint", "I have a question", null, true) + choice("askGaps", "Continue", null, true) + '</div></div></section>';
-  }
-
-  function renderPointForm() {
-    return '<section class="page page-narrow"><div class="question-panel"><p class="eyebrow">Your question</p><h1>What would you like me to answer?</h1><div class="text-entry"><label for="point-text">Tell me what you have in mind</label><textarea id="point-text" placeholder="A question, process or flow you’d like to understand"></textarea><small>Your response stays in this browser session and helps guide our conversation.</small><div class="button-row"><button class="action-button" type="button" data-action="submitPoint" data-dock="true">Let’s discuss this</button><button class="action-button action-secondary" type="button" data-action="askGaps" data-dock="true">I’ll start with ERP gaps</button></div></div></div></section>';
-  }
-
-  function renderPointResult() {
-    return '<section class="page page-narrow"><p class="eyebrow">Let’s start with your point</p><h1>We’ll explore this together.</h1><blockquote class="response-quote">' + escapeHTML(current.text || "Your question") + '</blockquote><p class="lead">Choose a related flow when you are ready.</p><div class="button-row">' + button("menu", "Find a related flow", "", true) + button("firstQuestion", "Ask another question", "action-secondary", true) + '</div></section>';
+    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">First, your priorities · ' + escapeHTML(selected.title) + '</p><h1>Is there anything you’d like to explore first, apart from pricing?</h1><p class="lead">Tell me what’s on your mind and we’ll talk it through together.</p><div class="choice-list">' + button("askGaps", "Next", "", true) + '</div></div></section>';
   }
 
   function renderGapQuestion() {
-    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">Your experience with institute systems</p><h1>Have you found gaps in your institute’s digital systems?</h1><p class="lead">If so, tell me about it and we’ll talk through the process. If not, choose a flow or feature to explore.</p><div class="choice-list">' + choice("gapForm", "I’d like to describe a gap", null, true) + choice("allGood", "Browse flows", null, true) + '</div></div></section>';
-  }
-
-  function renderGapForm() {
-    return '<section class="page page-narrow"><div class="question-panel"><p class="eyebrow">Tell me about the gap</p><h1>Which process should we explore?</h1><div class="text-entry"><label for="gap-text">Describe the gap or workflow</label><textarea id="gap-text" placeholder="Where does your current process become difficult or stop fitting?"></textarea><small>Your example will help me choose the most relevant flow to explore with you.</small><div class="button-row"><button class="action-button" type="button" data-action="submitGap" data-dock="true">Explore this gap</button><button class="action-button action-secondary" type="button" data-action="allGood" data-dock="true">Skip to flow choices</button></div></div></div></section>';
-  }
-
-  function renderGapResult() {
-    return '<section class="page page-narrow"><p class="eyebrow">Your institute’s workflow</p><h1>Let’s talk through this process.</h1><blockquote class="response-quote">' + escapeHTML(current.text || "A workflow gap") + '</blockquote><p class="lead">We’ll open the closest flow and explore it with you. You can switch topics whenever you like.</p><div class="button-row">' + button("menu", "Choose a flow", "", true) + '</div></section>';
+    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">Your experience with institute systems</p><h1>Have you found gaps in your institute’s digital systems?</h1><p class="lead">Which tasks still take extra work or need a workaround?</p><div class="choice-list">' + button("menu", "Browse flows", "", true) + '</div></div></section>';
   }
 
   function renderFlowQuestion() {
@@ -710,7 +715,6 @@
 
   function render() {
     var id = current.id;
-    topbar.hidden = id === "welcome";
     bottomDock.hidden = id === "welcome";
     backButton.disabled = stack.length === 0;
     if (id === "welcome") stage.innerHTML = renderWelcome();
@@ -720,12 +724,9 @@
     else if (id === "techStackPage") stage.innerHTML = renderTechStackPage();
     else if (id === "aboutSap") stage.innerHTML = renderAboutSap();
     else if (id === "roleJourney") stage.innerHTML = renderRoleJourney();
+    else if (id === "featureOverview") stage.innerHTML = renderFeatureOverview();
     else if (id === "firstQuestion") stage.innerHTML = renderFirstQuestion();
-    else if (id === "pointForm") stage.innerHTML = renderPointForm();
-    else if (id === "pointResult") stage.innerHTML = renderPointResult();
     else if (id === "gapQuestion") stage.innerHTML = renderGapQuestion();
-    else if (id === "gapForm") stage.innerHTML = renderGapForm();
-    else if (id === "gapResult") stage.innerHTML = renderGapResult();
     else if (id === "flowQuestion") stage.innerHTML = renderFlowQuestion();
     else if (id === "quickTour") stage.innerHTML = renderQuickTour();
     else if (id === "leadership") stage.innerHTML = renderLeadershipMenu();
@@ -734,7 +735,7 @@
     else if (id === "support") stage.innerHTML = renderSupport();
     syncPageActions();
     stage.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    stage.scrollTop = 0;
   }
 
   document.addEventListener("click", function (event) {
@@ -826,11 +827,23 @@
     else if (action === "techStackPage") push({ id: "techStackPage" });
     else if (action === "aboutSap") push({ id: "aboutSap" });
     else if (action === "roleJourney") push({ id: "roleJourney" });
+    else if (action === "featureOverview") push({ id: "featureOverview" });
+    else if (action === "selectOverview") {
+      var overviewTopic = topicGroups.flatMap(function (group) { return group.topics; })
+        .find(function (topic) { return topic.id === value; });
+      if (!overviewTopic) return;
+      current.overviewTopic = value;
+      stage.querySelectorAll('[data-action="selectOverview"]').forEach(function (option) {
+        var active = option.getAttribute("data-value") === value;
+        option.classList.toggle("is-selected", active);
+        option.setAttribute("aria-pressed", String(active));
+      });
+      var overviewDetail = document.getElementById("overview-detail");
+      overviewDetail.innerHTML = renderOverviewDetail(overviewTopic);
+      overviewDetail.scrollTop = 0;
+    }
     else if (action === "firstQuestion") push({ id: "firstQuestion" });
-    else if (action === "specificPoint") push({ id: "pointForm" });
     else if (action === "askGaps") push({ id: "gapQuestion" });
-    else if (action === "gapForm") push({ id: "gapForm" });
-    else if (action === "allGood") showMenu();
     else if (action === "quickTour") push({ id: "quickTour" });
     else if (action === "leadership") push({ id: "leadership" });
     else if (action === "menu") showMenu();
@@ -848,15 +861,7 @@
       if (featureDetail) featureDetail.outerHTML = renderTopicFeatureDetail(current.topic, activeTopic, featureIndex);
     }
     else if (action === "topic") push({ id: "topic", topic: value });
-    else if (action === "submitPoint") {
-      var point = document.getElementById("point-text");
-      if (point && point.value.trim()) push({ id: "pointResult", text: point.value.trim() });
-      else if (point) point.focus();
-    } else if (action === "submitGap") {
-      var gap = document.getElementById("gap-text");
-      if (gap && gap.value.trim()) push({ id: "gapResult", text: gap.value.trim() });
-      else if (gap) gap.focus();
-    } else if (action === "back") goBack();
+    else if (action === "back") goBack();
     else if (action === "restart") restart();
   });
 
@@ -881,7 +886,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !topbar.hidden) goBack();
+    if (event.key === "Escape" && !bottomDock.hidden) goBack();
   });
 
   render();
