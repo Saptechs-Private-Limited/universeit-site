@@ -126,13 +126,6 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .topic-feature-detail h2 { margin: .35rem 0 .8rem; color: var(--blue); font-size: clamp(1.35rem, 2.4vw, 2rem); }
 .topic-feature-detail > p:not(.small-label) { max-width: 850px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
 .topic-feature-detail .stack-wrap { grid-template-columns: minmax(210px, .85fr) minmax(210px, 1.15fr); gap: .6rem; margin-top: .2rem; }
-.topic-feature-detail .pyramid { min-height: 260px; padding-top: 3.4rem; }
-.topic-feature-detail .school-flag { height: 50px; }
-.topic-feature-detail .school-flag::after { width: 52px; height: 22px; }
-.topic-feature-detail .pyramid-school { height: 75px; padding-top: 20px; }
-.topic-feature-detail .pyramid-universe { height: 67px; }
-.topic-feature-detail .pyramid-btp { height: 62px; }
-.pyramid-layer.is-active { filter: brightness(1.18) drop-shadow(0 0 5px rgba(255,255,255,.9)); transform: scale(1.025); }
 .stack-note.is-active { color: var(--blue); }
 .stack-note.is-active strong { color: var(--orange); }
 .feature-detail-note { display: grid; gap: .4rem; margin-top: 1.3rem; padding: 1rem 1.1rem; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; background: #f6f9fc; }
@@ -146,13 +139,96 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .topic-next p { margin-bottom: .8rem; color: var(--muted); font-size: .95rem; }
 
 .stack-wrap { display: grid; grid-template-columns: minmax(300px, .95fr) minmax(280px, 1.05fr); gap: 2rem; align-items: center; margin-top: 1.5rem; }
-.pyramid { position: relative; display: flex; min-height: 370px; flex-direction: column; align-items: center; justify-content: end; padding-top: 4.4rem; }
-.school-flag { position: absolute; top: .4rem; left: calc(50% - 2px); width: 4px; height: 67px; background: var(--ink); }
-.school-flag::after { content: ""; position: absolute; left: 4px; top: 4px; width: 70px; height: 29px; background: var(--orange); clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%); }
-.pyramid-layer { display: grid; place-items: center; color: white; font-weight: 800; text-align: center; letter-spacing: .04em; }
-.pyramid-school { z-index: 3; width: 36.5%; height: 105px; margin-bottom: -1px; padding-top: 28px; background: var(--orange); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.pyramid-universe { z-index: 2; width: 69.1%; height: 94px; margin-bottom: -1px; background: var(--blue-mid); clip-path: polygon(23.6% 0, 76.4% 0, 100% 100%, 0 100%); }
-.pyramid-btp { z-index: 1; width: 100%; height: 88px; background: var(--blue); clip-path: polygon(15.44% 0, 84.56% 0, 100% 100%, 0 100%); }
+.pyramid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.4rem, 4vw, 2.8rem) .9rem;
+  isolation: isolate;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 105%, #d7e5ed 0%, #6688a1 34%, #173b5a 68%, #102b45 100%);
+}
+.pyramid::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  background: repeating-linear-gradient(0deg, transparent 0 39px, #c5e6fc18 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, #c5e6fc18 39px 40px);
+}
+.school-flag {
+  position: relative; z-index: 4; width: 4px; height: clamp(36px, 5vw, 62px);
+  margin-bottom: -2px; border-radius: 4px;
+  background: linear-gradient(90deg, #2e465c, #b9cbd6 55%, #425b6e);
+}
+.school-flag::after {
+  content: ""; position: absolute; left: 3px; top: 3px;
+  width: clamp(34px, 5vw, 60px); height: clamp(17px, 2.6vw, 28px);
+  clip-path: polygon(0 4%, 32% 0, 65% 16%, 100% 12%, 82% 48%, 100% 86%, 67% 99%, 32% 85%, 0 91%);
+  background: linear-gradient(90deg, #ffae4e, #f27822 52%, #ca4e12);
+}
+.pyramid-layer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: clamp(.72rem, 1.45vw, 1.12rem);
+  line-height: 1.1;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 4px #071a30b3;
+  filter: brightness(var(--tier-brightness, 1)) drop-shadow(0 8px 6px #091c3166);
+}
+.pyramid-layer::before, .pyramid-layer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.pyramid-layer::before {
+  clip-path: var(--tier-outline);
+  background: var(--tier-left);
+}
+.pyramid-layer::after {
+  clip-path: var(--tier-right-shape);
+  background: var(--tier-right);
+}
+.pyramid-layer.is-active { --tier-brightness: 1.2; }
+.pyramid-layer + .pyramid-layer { margin-top: -2%; }
+.pyramid-school {
+  z-index: 3;
+  width: 43%;
+  height: clamp(80px, 10vw, 136px);
+  padding-top: clamp(32px, 5vw, 70px);
+  --tier-outline: polygon(50% 0, 100% 79%, 50% 100%, 0 79%);
+  --tier-right-shape: polygon(50% 0, 100% 79%, 50% 100%);
+  --tier-left: linear-gradient(145deg, #ffb752 21%, #f67618 78%);
+  --tier-right: linear-gradient(130deg, #ff9a30, #cc490a 88%);
+}
+.pyramid-universe, .pyramid-btp {
+  --tier-outline: polygon(17% 12%, 50% 0, 83% 12%, 100% 67%, 50% 100%, 0 67%);
+  --tier-right-shape: polygon(50% 29%, 83% 12%, 100% 67%, 50% 100%);
+  padding-top: clamp(12px, 2vw, 26px);
+}
+.pyramid-universe {
+  z-index: 2; width: 73%; height: clamp(67px, 9vw, 117px);
+  --tier-left: linear-gradient(171deg, #174663 0 16%, #3989ba 27%, #195c89 73%);
+  --tier-right: linear-gradient(130deg, #2c79ad, #103d61 84%);
+}
+.pyramid-btp {
+  z-index: 1; width: 96%; height: clamp(63px, 8.5vw, 110px);
+  --tier-left: linear-gradient(171deg, #122e4a 0 17%, #285578 28%, #133451 77%);
+  --tier-right: linear-gradient(138deg, #214e74, #0b2440 88%);
+}
+.topic-feature-detail .pyramid { padding: .8rem .45rem; }
+.topic-feature-detail .pyramid-school { height: 83px; padding-top: 38px; }
+.topic-feature-detail .pyramid-universe { height: 68px; }
+.topic-feature-detail .pyramid-btp { height: 63px; }
 .stack-notes { display: grid; gap: 1rem; }
 .stack-note { padding-left: 1rem; border-left: 3px solid var(--orange); }
 .stack-note strong { display: block; margin-bottom: .25rem; color: var(--blue); }
@@ -250,7 +326,6 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
   .topic-next .button-row { margin-top: .45rem; }
   .topic-next .nav-button { min-height: 36px; padding: .45rem .7rem; font-size: .83rem; }
   .stack-wrap { margin-top: .4rem; }
-  .pyramid { min-height: 300px; }
   .feature-rail, .principle-layout { margin-top: 1rem; }
 }
 
