@@ -472,6 +472,7 @@
   function productCatalog() {
     return [
       { id: "universeit", name: "UniverseIT", tagline: "Digital assistant for institutes", status: "Open for customer trials", detail: "A next-generation digital platform for schools and colleges. The SAP application readiness check is in progress." },
+      { id: "edubhava", name: "EduBhava", tagline: "Learning management system", status: "Learning platform", detail: "EduBhava gives institutes a place to organise courses and share learning materials." },
       { id: "proficit", name: "ProficIT", tagline: "ERP for SMEs", status: "In development", detail: "An ERP platform for small and medium-sized enterprises, currently in development." },
       { id: "proficit-h2r", name: "ProficIT - Hire to Retire", tagline: "HR platform", status: "Individual product", detail: "A standalone HR platform covering the employee journey from hire to retirement." },
       { id: "proficit-accountant", name: "ProficIT - Accountant", tagline: "Finance management", status: "Individual product", detail: "A standalone finance management product for accounting workflows." },
