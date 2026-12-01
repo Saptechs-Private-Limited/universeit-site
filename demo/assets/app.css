@@ -132,7 +132,7 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
 .topic-feature-detail .pyramid-school { height: 75px; }
 .topic-feature-detail .pyramid-universe { height: 67px; }
 .topic-feature-detail .pyramid-btp { height: 56px; }
-.pyramid-layer.is-active { filter: brightness(1.13); }
+.pyramid-layer.is-active { --tier-brightness: 1.13; }
 .stack-note.is-active { color: var(--blue); }
 .stack-note.is-active strong { color: var(--orange); }
 .feature-detail-note { display: grid; gap: .4rem; margin-top: 1.3rem; padding: 1rem 1.1rem; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; background: #f6f9fc; }
@@ -162,7 +162,7 @@ h2 { color: var(--blue); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1
   text-align: center;
   letter-spacing: .035em;
   text-shadow: 0 1px 2px #102b4166;
-  filter: drop-shadow(0 5px 4px #172c4540);
+  filter: brightness(var(--tier-brightness, 1)) drop-shadow(0 5px 4px #172c4540);
 }
 .pyramid-layer::before {
   position: absolute;
