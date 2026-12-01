@@ -594,7 +594,7 @@
       var active = role.id === selected.id;
       return '<button class="role-option' + (active ? ' is-selected' : '') + '" type="button" data-action="selectRole" data-value="' + role.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(role.title) + '</strong><span>' + escapeHTML(role.subtitle) + '</span></button>';
     }).join("");
-    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your world?</h1></div><p>Choose the perspective closest to yours. We’ll start with the work that matters to you.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("featureOverview", "Next", "", true) + '</div></section>';
+    return '<section class="page page-role-journey"><div class="role-journey-intro"><div><p class="eyebrow">Before we explore</p><h1>What does a good day look like in your world?</h1></div><p>Choose the perspective closest to yours. We’ll start with the work that matters to you.</p></div><div class="role-journey-layout"><div class="role-options" role="group" aria-label="Institute roles">' + options + '</div>' + renderRoleJourneyDetail(selected) + '</div><div class="button-row">' + button("firstQuestion", "Next", "", true) + '</div></section>';
   }
 
   function renderOverviewDetail(topic) {
@@ -616,7 +616,7 @@
         return '<button type="button" class="topic-feature-option' + (active ? ' is-selected' : '') + '" data-action="selectOverview" data-value="' + topic.id + '" aria-pressed="' + active + '"><strong>' + escapeHTML(topic.title) + '</strong></button>';
       }).join("");
     }).join("");
-    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '</div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("firstQuestion", "Next", "", true) + '</section>';
+    return '<section class="page"><h1>Explore UniverseIT features</h1><div class="topic-feature-browser"><div class="topic-feature-options overview-options" role="group" aria-label="UniverseIT features">' + options + '</div><article class="topic-feature-detail" id="overview-detail" aria-live="polite" tabindex="0">' + renderOverviewDetail(selected) + '</article></div>' + button("leadership", "Next", "", true) + '</section>';
   }
 
   function renderFirstQuestion() {
@@ -625,7 +625,7 @@
   }
 
   function renderGapQuestion() {
-    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">Your experience with institute systems</p><h1>Have you found gaps in your institute’s digital systems?</h1><p class="lead">Which tasks still take extra work or need a workaround?</p><div class="choice-list">' + button("menu", "Browse flows", "", true) + '</div></div></section>';
+    return '<section class="page page-narrow page-question"><div class="question-panel"><p class="eyebrow">Your experience with institute systems</p><h1>Have you found gaps in your institute’s digital systems?</h1><p class="lead">Which tasks still take extra work or need a workaround?</p><div class="choice-list">' + button("featureOverview", "Next", "", true) + '</div></div></section>';
   }
 
   function renderFlowQuestion() {
@@ -650,7 +650,7 @@
   }
 
   function renderLeadershipMenu() {
-    return '<section class="page page-topic-menu"><div class="topic-intro"><h1>School leadership topics</h1><p>Explore how UniverseIT protects records, supports daily work and helps your school go live.</p></div><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div></section>';
+    return '<section class="page page-topic-menu"><div class="topic-intro"><h1>School leadership topics</h1><p>Explore how UniverseIT protects records, supports daily work and helps your school go live.</p></div><div class="topic-pill-list">' + leadershipTopics.map(renderTopicTile).join("") + '</div>' + button("menu", "Browse flows", "", true) + '</section>';
   }
 
   function renderTopicMenu() {
