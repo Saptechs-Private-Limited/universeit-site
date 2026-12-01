@@ -700,7 +700,7 @@
   }
 
   function renderStackDiagram() {
-    return '<figure class="architecture-pyramid"><img src="assets/architecture-pyramid.png" width="2720" height="1530" alt="Architecture and value pyramid with School above UniverseIT and SAP BTP Cloud"></figure>';
+    return '<figure class="architecture-pyramid"><img src="assets/architecture-pyramid.png?v=original" width="2720" height="1530" alt="Architecture and value pyramid with School above UniverseIT and SAP BTP Cloud"></figure>';
   }
 
   function renderBuildDyn() {
