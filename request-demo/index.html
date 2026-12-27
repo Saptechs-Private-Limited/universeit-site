@@ -83,7 +83,62 @@
     }
     @media(max-width:23rem){.card{padding:1rem}.campus{display:none}.intro h1 span{display:inline}}
     @media(forced-colors:active){select{appearance:auto}button{border:1px solid currentColor}}
-  </style>
+  main,.bar{max-width:60rem}
+main{display:flex;flex-direction:column;align-items:stretch;min-height:auto;gap:1.15rem;padding-block:1rem 2.5rem}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.intro h1{font-size:clamp(1.45rem,3.25vw,2.35rem);letter-spacing:-.04em}
+.intro h1 span{display:inline}
+.intro p{margin:.6rem 0 0;font-size:1rem;max-width:36rem}
+.campus{width:31%;max-width:16rem}
+.card{padding:clamp(1rem,3vw,2rem)}
+#offer{margin-top:1.55rem;padding-bottom:.25rem}
+#offer legend{margin-bottom:.27rem}
+.explain{color:var(--muted);font-size:.94rem;line-height:1.47;margin:0 0 .85rem}
+.matrix{border:1px solid #c9ddec;overflow:hidden;border-radius:.85rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.925rem}
+.levelName{width:32%;text-align:left}
+thead{background:#113f6d;color:white}
+th,td{padding:.45rem .54rem;text-align:center}
+th:first-child{padding-left:1rem;text-align:left}
+thead th{line-height:1.28;padding-block:.8rem;font-size:.9rem;font-weight:600}
+tbody tr{border-top:1px solid #d8e7f2}
+tbody tr.active{background:#eff7ff}
+.choice{display:flex;cursor:pointer;align-items:center;min-height:2.55rem;gap:.68rem}
+.choice input{margin:0;width:1.22rem;height:1.22rem;min-height:0;flex:none;accent-color:var(--blue);cursor:pointer}
+.choice span{color:inherit;font-weight:600}
+.choice small{display:block;color:#496783;font-size:.84rem;font-weight:400}
+.matrix input:not([type=checkbox]){margin:0;min-height:2.55rem;padding:.48rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.matrix input:disabled{background:#f0f4f8;border-color:transparent;color:transparent;-webkit-text-fill-color:transparent}
+.matrix .custom input:not([type=checkbox]){text-align:left;margin:.28rem 0 .45rem}
+.metric>span{display:none}
+.summary{display:flex;background:#e5f2ff;align-items:center;justify-content:space-between;gap:.45rem;padding:.75rem 1rem;color:#11497e;font-weight:600;font-size:.95rem}
+.summary strong{color:#0c3b6a;font-size:1.12rem}
+details{margin-top:.85rem}
+summary{cursor:pointer;font-size:.94rem;font-weight:600;color:#115a99}
+details p{margin:.55rem 0}
+.unique{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media(min-width:49rem){.org{grid-template-columns:1.35fr 1fr 1fr}.org .wide{grid-column:auto}.card{box-shadow:0 10px 32px #1844720a}}
+@media(max-width:48.99rem){
+ .intro h1 span{display:block}
+ .campus{width:40%}
+ .intro p{display:none}
+ .matrix,table,tbody,tr,th,td{display:block}
+ thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.3rem .8rem;gap:0 .7rem}
+ tbody tr:first-child{border-top:none}
+ tr th:first-child{grid-column:1/-1;padding:.06rem 0}
+ .choice{min-height:2.9rem}
+ .choice small{display:inline;margin-left:.26rem}
+ .matrix .metric>span{display:block;text-align:left;margin-bottom:.25rem;font-weight:600;color:#234661;font-size:.86rem}
+ .matrix .metric input:not([type=checkbox]){text-align:left;min-height:2.8rem}
+ tr:not(.active) td{display:none}
+ td{padding:.35rem 0 .55rem}
+ .unique{grid-template-columns:1fr}
+ .summary{flex-wrap:wrap;font-size:.88rem;padding:.7rem .8rem}
+}
+@media(max-width:23rem){.campus{display:none}.intro h1 span{display:inline}.matrix .metric>span{min-height:2.2rem}}
+
+</style>
 </head>
 <body>
 <header>
@@ -141,12 +196,12 @@
     <form method="post" id="request" aria-labelledby="title">
       <div class="title">
         <h2 id="title">Request a demo account</h2>
-        <span class="time"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.7"/><path d="M10 5v5l3 2"/></svg>About 2 minutes</span>
+        
       </div>
       <p class="prompt">We’ll use these details to set up a personalised demo for your institution.</p>
       <fieldset>
         <legend>Your institution</legend>
-        <div class="fields">
+        <div class="fields org">
           <label class="wide">Institution name<input name="institution" autocomplete="organization" maxlength="180" required></label>
           <label>Institution type<select name="type" required>
             <option value="" selected disabled>Select type</option>
@@ -156,6 +211,21 @@
           <label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label>
         </div>
       </fieldset>
+      <fieldset id="offer">
+  <legend>Education levels offered</legend>
+  <p class="explain" id="hint">Select the levels you offer and enter the student count for each. Estimates are fine. Branch and staff counts are optional. Count each student only once.</p>
+  <div class="matrix">
+  <table aria-label="Institution size by education level" aria-describedby="hint">
+    <thead><tr><th class="levelName" scope="col">Education level</th><th scope="col">Branches</th><th scope="col">Students *</th><th scope="col">Teaching staff</th><th scope="col">Non-teaching staff</th></tr></thead>
+    <tbody><tr data-level="preschool"><th scope="row"><label class="choice"><input type="checkbox" value="preschool"><span>Pre-school</span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Pre-school branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Pre-school students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Pre-school teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Pre-school non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="primary"><th scope="row"><label class="choice"><input type="checkbox" value="primary"><span>Primary</span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Primary branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Primary students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Primary teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Primary non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="secondary"><th scope="row"><label class="choice"><input type="checkbox" value="secondary"><span>Secondary</span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Secondary branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Secondary students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Secondary teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Secondary non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="seniorSecondary"><th scope="row"><label class="choice"><input type="checkbox" value="seniorSecondary"><span>Senior secondary<small>(Intermediate)</small></span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Senior secondary branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Senior secondary students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Senior secondary teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Senior secondary non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="degree"><th scope="row"><label class="choice"><input type="checkbox" value="degree"><span>Degree<small>(excluding engineering)</small></span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Degree branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Degree students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Degree teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Degree non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="engineering"><th scope="row"><label class="choice"><input type="checkbox" value="engineering"><span>Engineering</span></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Engineering branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Engineering students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Engineering teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Engineering non-teaching staff" autocomplete="off" disabled></label></td></tr><tr data-level="other"><th scope="row"><label class="choice"><input type="checkbox" value="other"><span>Other</span></label><label class="custom" hidden>Level or programme<input maxlength="80" disabled></label></th><td><label class="metric"><span>Branches</span><input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Other branches" autocomplete="off" disabled></label></td><td><label class="metric"><span>Students *</span><input type="text" inputmode="numeric" maxlength="8" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="students" aria-label="Other students" autocomplete="off" disabled></label></td><td><label class="metric"><span>Teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Other teaching staff" autocomplete="off" disabled></label></td><td><label class="metric"><span>Non-teaching staff</span><input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Other non-teaching staff" autocomplete="off" disabled></label></td></tr></tbody>
+  </table>
+  <div class="summary" aria-live="polite"><span id="selected">Select at least one level</span><span>Total students <strong id="total">—</strong></span></div>
+  </div>
+  <details hidden id="overall"><summary>Branches or staff shared across levels? Add overall counts</summary>
+    <p class="explain">Count each branch and staff member once across the institution. Leave any unknown figures blank.</p>
+    <div class="unique"><label>Branches<input type="text" inputmode="numeric" maxlength="6" pattern="0*[1-9][0-9]*" title="Use a whole number greater than zero." data-key="branches" aria-label="Overall branches" autocomplete="off" disabled></label><label>Teaching staff<input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="teaching" aria-label="Overall teaching staff" autocomplete="off" disabled></label><label>Non-teaching staff<input type="text" inputmode="numeric" maxlength="7" pattern="[0-9]+" title="Use whole numbers." data-key="nonTeaching" aria-label="Overall non-teaching staff" autocomplete="off" disabled></label></div>
+  </details>
+</fieldset>
       <fieldset>
         <legend>Your contact details</legend>
         <div class="fields">
@@ -170,7 +240,7 @@
         </div>
       </fieldset>
       <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="terms">By submitting, you agree that SAPTECHS may use your details to set up and contact you about this demo only. Please leave out student information.</p>
+      <p class="terms">By submitting, you agree that SAPTECHS may use your details to set up and contact you about this demo only. Please don’t include individual student details.</p>
       <div role="alert" id="error"></div>
       <button type="submit" disabled>Request my demo account</button>
       <noscript>Please enable JavaScript or email <a href="mailto:hello@universeit.co.in">hello@universeit.co.in</a> to request your demo.</noscript>
@@ -191,9 +261,57 @@
   const sent = document.getElementById('sent');
   const fallback = 'We couldn’t confirm your request. Please try again or email hello@universeit.co.in.';
   form.addEventListener('input', event => {
-    event.target.setCustomValidity('');
+    if(!event.target.closest("#offer"))event.target.setCustomValidity("");
     warning.textContent = '';
   });
+  const rows=Array.from(document.querySelectorAll('tr[data-level]'));
+  const overall=document.getElementById('overall');
+  const firstLevel=rows[0].querySelector('input');
+  const selectedRows=()=>rows.filter(r=>r.querySelector('input[type=checkbox]').checked);
+  const counts=root=>Object.fromEntries(Array.from(root.querySelectorAll('[data-key]'),el=>[el.dataset.key,el.value===''?null:Number(el.value)]));
+  function refresh(){
+    const chosen=selectedRows();
+    firstLevel.setCustomValidity(chosen.length?'':'Choose at least one education level.');
+    for(const row of rows){
+      const active=chosen.includes(row);
+      row.classList.toggle('active',active);
+      for(const el of row.querySelectorAll('[data-key]')){
+        el.disabled=!active;
+        el.required=active && el.dataset.key==='students';
+      }
+      const label=row.querySelector('.custom');
+      if(label){
+        label.hidden=!active;
+        const entry=label.querySelector('input');
+        entry.disabled=!active;
+        entry.required=active;
+        entry.setCustomValidity(active && !entry.value.trim()?'Please enter a level or programme.':'');
+      }
+    }
+    const n=chosen.length;
+    overall.hidden=n<2;
+    for(const el of overall.querySelectorAll('input'))el.disabled=overall.hidden;
+    document.getElementById('selected').textContent=n?n+(n===1?' level selected':' levels selected'):'Select at least one level';
+    const figures=chosen.map(r=>r.querySelector('[data-key=students]'));
+    document.getElementById('total').textContent=n && figures.every(el=>el.validity.valid)?figures.reduce((sum,el)=>sum+Number(el.value),0).toLocaleString('en-IN'):'—';
+  }
+  document.getElementById('offer').addEventListener('input',refresh);
+  document.getElementById('offer').addEventListener('change',refresh);
+  window.addEventListener('pageshow',refresh);
+  refresh();
+  function appendLevels(payload){
+    payload.levels=selectedRows().map(row=>{
+      const level=row.dataset.level;
+      const entry={level,...counts(row)};
+      if(level==='other')entry.otherName=row.querySelector('.custom input').value.trim();
+      return entry;
+    });
+    if(!overall.hidden){
+      const totals=counts(overall);
+      if(Object.values(totals).some(v=>v!==null))payload.uniqueTotals=totals;
+    }
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -207,6 +325,7 @@
         return;
       }
     }
+    appendLevels(payload);
     if (payload.phone && (!/^[+() .0-9-]+$/.test(payload.phone) || !/^\d{7,15}$/.test(payload.phone.replace(/\D/g, '')))) {
       const phone = form.elements.namedItem('phone');
       phone.setCustomValidity('Enter a valid phone number including the area or country code, or leave it blank.');
